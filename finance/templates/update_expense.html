@@ -1,0 +1,44 @@
+{%load static%}
+<link rel="stylesheet" a href="{% static 'css/style.css'%}" />
+<body>
+  <div class="form form-expense">
+    <h1 style="color: green">Update Expenses</h1>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <label>Crop_name:</label>
+      <input
+        type="text"
+        name="crop_name"
+        value="{{ expense.crop_name }}"
+      /><br /><br />
+
+      <label>Category:</label>
+      <input
+        type="text"
+        name="category"
+        value="{{ expense.category }}"
+      /><br /><br />
+
+      <label>Amount:</label>
+      <input
+        type="text"
+        name="amount"
+        value="{{ expense.amount }}"
+      /><br /><br />
+
+      <label>Date:(₹)</label>
+      <input
+        type="date"
+        name="date"
+        value="{{ expense.date|date:'Y-m-d' }}"
+      /><br /><br />
+
+      <label>Notes:</label>
+      <input type="text" name="notes" value="{{ expense.notes }}" /><br /><br />
+
+      <button type="submit">Update Expense</button>
+    </form>
+  </div>
+</body>

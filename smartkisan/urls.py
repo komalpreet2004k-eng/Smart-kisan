@@ -16,7 +16,23 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from finance import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', views.login_page, name='login_page'),
+    path('register/', views.register, name='register'),
+    path('show_credentials/', views.show_credentials, name='show_credentials'),
+    path('home/', views.home, name='home'),
+    path('dashboard/', views.dashboard, name='dashboard'),
+    path('add_income/', views.add_income, name='add_income'),
+    path('add_expense/', views.add_expense, name='add_expense'),
+    path('update_expense/<int:id>/', views.update_expense, name='update_expense'),
+    path('update_income/<int:id>/', views.update_income, name='update_income'),
+    path('delete_expense/<int:id>/', views.delete_expense, name='delete_expense'),
+    path('delete_income/<int:id>/', views.delete_income, name='delete_income'),
+    path('logout/', views.logout, name='logout'),
+    path('reports/', views.reports, name='reports'),
+    path('sponsor/', views.sponsor, name="sponsor"),
+
 ]

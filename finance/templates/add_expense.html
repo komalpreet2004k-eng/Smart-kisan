@@ -1,0 +1,49 @@
+{%load static%}
+<link rel="stylesheet" a href="{% static 'css/style.css'%}" />
+<body class="repo">
+  <!-- Navbar for consistency -->
+  <div class="navbar">
+    <div class="logo">
+      <h1>🌱 Smart Kisan</h1>
+    </div>
+    <div class="class1">
+      <a href="/dashboard/">Dashboard</a>
+      <a href="/add_income/">Add Income</a>
+    </div>
+  </div>
+
+  <div class="form form-expense">
+    <h1 style="color: green">Add your Expenses</h1>
+    <form method="POST">
+      {% csrf_token %}
+      <label> Crop_name:</label>
+      <input
+        type="text"
+        name="crop_name"
+        placeholder="Enter crop name(e.g., Wheat ,rice)"
+      />
+
+      <label>Category:</label>
+      <input
+        type="text"
+        name="category"
+        placeholder="Enter category(e.g., Seeds ,Fertilizer,Labor)"
+      />
+
+      <label> Amount (₹):</label>
+      <input type="amount" name="amount" placeholder="Enter amount" />
+
+      <label> Date:</label>
+      <input type="date" name="date" max="{{ today|date:'Y-m-d' }}" />
+
+      <label>Notes:</label>
+      <input
+        type="text"
+        name="notes"
+        placeholder="Enter extra information"
+      /><br /><br />
+
+      <button type="submit">Add expense ✅</button>
+    </form>
+  </div>
+</body>

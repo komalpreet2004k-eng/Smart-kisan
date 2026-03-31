@@ -1,0 +1,42 @@
+<!doctype html>
+{%load static%}
+<link rel="stylesheet" a href="{% static 'css/style.css'%}" />
+<body>
+  <div class="form">
+    <h2 style="color: green">Register yourself</h2>
+
+    <form method="POST">
+      {% csrf_token %}
+      <label>Name:</label>
+      <input
+        type="text"
+        name="username"
+        placeholder="Enter your username"
+        required
+      />
+
+      <label style="font-size: bold">Password:</label>
+      <input
+        type="password"
+        name="password"
+        placeholder="Enter your password"
+        required
+      />
+
+      <label>Confirm Password:</label>
+      <input
+        type="password"
+        name="confirm_password"
+        placeholder="Confirm your password"
+        required
+      />
+
+      <button type="submit">Register</button>
+      <br /><br />
+    </form>
+
+    <div class="link">
+      <a href=""><h4 style="color: green">Already register? Login</h4></a>
+    </div>
+  </div>
+</body>

@@ -1,0 +1,56 @@
+<!doctype html>
+{% load static %}
+<html>
+  <head>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body class="ground">
+    <!-- Navbar -->
+    <div class="navbar">
+      <div class="logo"><h1>Smart Kisan</h1></div>
+      <div class="class1">
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/add_expense/">Add Expense</a>
+        <a href="/add_income/">Add Income</a>
+        <a href="/reports/">Report</a>
+        <a href="/logout/">logout</a>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Welcome {{username}}</h1>
+        <p>
+          Manage your farm income and expenses easily. Empower your farming
+          journey with smart financial tracking.
+        </p>
+        <a href="{% url 'add_expense' %}"
+          ><button class="hero-btn">Get Started</button></a
+        >
+      </div>
+      <div class="hero-image">
+        <img src="{% static 'images/home2.avif' %}" alt="Farmer illustration" />
+      </div>
+    </div>
+
+    <!-- Cards Section -->
+    <div class="card">
+      <div class="box">
+        <h1>Track Expenses</h1>
+        <p>Easily login and manage all your farm expenses.</p>
+      </div>
+      <div class="box">
+        <h1>Track Income</h1>
+        <p>Record your sales and income efficiently.</p>
+      </div>
+      <div class="box">
+        <h1>View Reports</h1>
+        <p>Get insights into your farm's financial status and trends.</p>
+      </div>
+    </div>
+
+    <!-- Support Link -->
+    <div class="link"></div>
+  </body>
+</html>

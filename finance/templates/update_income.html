@@ -1,0 +1,21 @@
+{%load static%}
+<link rel="stylesheet" a href="{% static 'css/style.css'%}" />
+<body>
+  <div class="form form-income">
+    <h1 style="color: green">Update Income</h1>
+
+    <form method="POST">
+      {% csrf_token %}
+      <label> Source:</label>
+      <input type="text" name="source" value="{{ income.source }}" />
+
+      <label>Amount(₹):</label>
+      <input type="text" name="amount" value="{{ income.amount }}" />
+
+      <label>Date:</label>
+      <input type="date" name="date" value="{{ income.date|date:'Y-m-d' }}" />
+
+      <button type="submit">Update Income</button>
+    </form>
+  </div>
+</body>

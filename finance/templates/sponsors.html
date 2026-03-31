@@ -1,0 +1,39 @@
+{% load static %}
+<link rel="stylesheet" a href="{%static 'css/style.css'%}" />
+<body class="spono">
+  <!--navbar-->
+  <div class="sidebar">
+    <div class="logo">
+      <h1>Smart Kisan</h1>
+    </div>
+    <ul>
+      <li><a href="/home/" class="nav-link">🏠 Home</a></li>
+      <li><a href="/dashboard/" class="nav-link">📊Dashboard</a></li>
+      <li></li>
+
+      <li><a href="/reports/" class="nav-link">📈 Reports</a></li>
+    </ul>
+  </div>
+
+  <!--sponsors-->
+  <section class="dashboard-hero">
+    <h1>🌿Meet Our Sponsors</h1>
+    <p>We are grateful for the support of our generous sponsors</p>
+    <br /><br />
+  </section>
+
+  <div class="sopobox">
+    {%for sponsor in sponsor%}
+    <div class="sopo-container">
+      <h3 class="names">🍁Sponsor name:{{sponsor.name}}</h3>
+      <p>Description:{{sponsor.description}}</p>
+      <div class="contact">
+        <p>📩 Email:{{sponsor.email}}</p>
+        <p>📞 Phone:{{sponsor.phone}}</p>
+      </div>
+      <p>🛑 Active:{{sponsor.is_active}}</p>
+      <p>📅 Created at: {{sponsor.created_at}}</p>
+    </div>
+    {%endfor%}
+  </div>
+</body>

@@ -1,0 +1,186 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Smart Kisan</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body class="dash">
+    <!-- Enhanced Sidebar -->
+    <div class="sidebar">
+      <div class="logo">
+        <h1>📊 Dashboard</h1>
+        <p>Quick overview of your farm finance</p>
+      </div>
+      <ul>
+        <li><a href="/home/" class="nav-link">🏠 Home</a></li>
+        <li><a href="/add_expense/" class="nav-link">➕ Add Expense</a></li>
+        <li>
+          <a href="/add_income/" class="nav-link active">💰 Add Income</a>
+        </li>
+        <li><a href="/reports/" class="nav-link">📈 Reports</a></li>
+        <li><a href="/sponsor/"> 💶 Sponsors</a></li>
+        <li>
+          <a href="/logout/" class="nav-link">✖️ logout</a>
+        </li>
+      </ul>
+    </div>
+
+    <main class="main-content">
+      <!-- Welcome Hero -->
+      <section class="dashboard-hero">
+        <h1>Welcome to Your Farm Dashboard!</h1>
+        <p>Monitor expenses, income, and budget in real-time</p>
+      </section>
+
+      <!-- KPI Cards Grid -->
+      <section class="kpi-section">
+        <div class="container">
+          <div class="kpi-grid">
+            <div class="kpi-card expense">
+              <div class="kpi-icon">💸</div>
+              <div class="kpi-number">{{ total|default:"0" }}₹</div>
+              <div class="kpi-label">Total Expenses</div>
+            </div>
+            <div class="kpi-card income">
+              <div class="kpi-icon">🌱</div>
+              <div class="kpi-number">{{ total_income|default:"0" }}₹</div>
+              <div class="kpi-label">Total Income</div>
+            </div>
+            <div class="kpi-card budget">
+              <div class="kpi-icon">📊</div>
+              <div class="kpi-number">{{ total_budget|default:"0" }}₹</div>
+              <div class="kpi-label">Total Budget</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Budget Warning -->
+      <section class="warning-section">
+        <div class="container">
+          {% if warning %}
+          <div class="warning warning-danger">
+            <h3>⚠️ Budget Alert!</h3>
+            <p>
+              Expenses exceeded budget! Your expenses ({{ total|default:0 }}₹)
+              have surpassed your total income.
+            </p>
+          </div>
+          {% else %}
+          <div class="warning warning-success">
+            <h3>✅ Budget Under Control</h3>
+            <p>Great job maintaining your farm finances!</p>
+          </div>
+          {% endif %}
+        </div>
+      </section>
+
+      <!-- Tables Section -->
+      <section class="tables-section">
+        <div class="container">
+          <div class="tables-grid">
+            <!-- Expenses Table -->
+            <div class="table-container">
+              <h2>Recent Expenses</h2>
+              <div class="table-wrapper">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Crop</th>
+                      <th>Category</th>
+                      <th>Amount</th>
+                      <th>Date</th>
+                      <th>Notes</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for expense in expenses %}
+                    <tr>
+                      <td>{{ expense.crop_name }}</td>
+                      <td>{{ expense.category }}</td>
+                      <td class="amount">{{ expense.amount }}₹</td>
+                      <td>{{ expense.date }}</td>
+                      <td>{{ expense.notes|truncatechars:30 }}</td>
+                      <td class="actions">
+                        <a
+                          href="/update_expense/{{ expense.id }}"
+                          class="btn-edit"
+                          >✏️ Edit</a
+                        >
+
+                        <a
+                          href="/delete_expense/{{ expense.id }}"
+                          class="btn-delete"
+                          onclick="return confirm('Delete this expense?');"
+                          >🗑️ Delete</a
+                        >
+                      </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                      <td colspan="6">No expenses recorded yet.</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Income Table -->
+            <div class="table-container">
+              <h2>Recent Income</h2>
+              <div class="table-wrapper">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Source</th>
+                      <th>Amount</th>
+                      <th>Date</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for income in incomes %}
+                    <tr>
+                      <td>{{ income.source }}</td>
+                      <td class="amount">{{ income.amount }}₹</td>
+                      <td>{{ income.date }}</td>
+                      <td class="actions">
+                        <a
+                          href="/update_income/{{ income.id }}"
+                          class="btn-edit"
+                          >✏️ Edit</a
+                        >
+                        <a
+                          href="/delete_income/{{ income.id }}"
+                          class="btn-delete"
+                          onclick="return confirm('Delete this income?');"
+                          >🗑️ Delete</a
+                        >
+                      </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                      <td colspan="4">No income recorded yet.</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

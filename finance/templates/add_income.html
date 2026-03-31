@@ -1,0 +1,62 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Income - Smart Kisan</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body class="repo">
+    <!-- Navbar for consistency -->
+    <div class="navbar">
+      <div class="logo">
+        <h1>🌱 Smart Kisan</h1>
+      </div>
+      <div class="class1">
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/add_expense/">Add Expense</a>
+      </div>
+    </div>
+
+    <div class="form form-income">
+      <h2>Record farm income from sales or subsidies</h2>
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <label for="source">Income Source:</label>
+        <input
+          type="text"
+          id="source"
+          name="source"
+          placeholder="e.g. Crop sales, Subsidy, Livestock"
+          required
+          maxlength="100"
+        />
+
+        <label for="amount">Amount (₹):</label>
+        <input
+          type="number"
+          id="amount"
+          name="amount"
+          min="0"
+          step="0.01"
+          placeholder="Enter amount"
+          required
+        />
+
+        <label for="date">Date:</label>
+        <input
+          type="date"
+          id="date"
+          name="date"
+          required
+          max="{{ today|date:'Y-m-d' }}"
+        />
+
+        <button type="submit">Add Income ✅</button>
+      </form>
+    </div>
+  </body>
+</html>

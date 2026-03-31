@@ -1,0 +1,159 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reports - Smart Kisan</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body class="repo">
+    <div class="navbar">
+      <div class="logo">
+        <h1>📊 Smart Kisan</h1>
+      </div>
+      <div class="class1">
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/add_expense/">Add Expense</a>
+        <a href="/add_income/">Add Income</a>
+        <a href="/sponsor/">Sponsors</a>
+        <a href="/logout/">Logout</a>
+      </div>
+    </div>
+
+    <main>
+      <!-- Reports Hero Section -->
+      <section class="reports-hero">
+        <div class="container">
+          <h1>📈 Financial Reports</h1>
+          <p>
+            Detailed insights into your farm expenses, income trends, and budget
+            overview. Make data-driven decisions for your smart farming.
+          </p>
+        </div>
+      </section>
+
+      <!-- Charts Section -->
+      <section class="charts-section">
+        <div class="container">
+          <div class="charts-grid">
+            <!-- Monthly Income vs Expense Bar Chart -->
+            <div class="chart-container">
+              <h2>Monthly Income vs Expenses</h2>
+              <canvas id="comparisonChart"></canvas>
+            </div>
+
+            <!-- Totals Pie Chart -->
+            <div class="chart-container">
+              <h2>Budget Breakdown</h2>
+              <canvas id="pieChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI Totals Grid -->
+      <section class="kpi-section">
+        <div class="container">
+          <div class="kpi-grid">
+            <div class="kpi-card expense">
+              <div class="kpi-icon">💰</div>
+              <div class="kpi-number">{{ total|default:"0" }}</div>
+              <div class="kpi-label">Total Expenses</div>
+            </div>
+            <div class="kpi-card income">
+              <div class="kpi-icon">🌱</div>
+              <div class="kpi-number">{{ total_income|default:"0" }}</div>
+              <div class="kpi-label">Total Income</div>
+            </div>
+            <div class="kpi-card budget">
+              <div class="kpi-icon">📊</div>
+              <div class="kpi-number">{{ total_budget|default:"0" }}</div>
+              <div class="kpi-label">Total Budget</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Monthly Comparison Data (safe array construction)
+      const months = [{% for m in monthly_expense %}'{{ m.date__month }}'{% if not forloop.last %},{% endif %}{% endfor %}];
+      const expenses = [{% for m in monthly_expense %}{{ m.total|default:0 }}{% if not forloop.last %},{% endif %}{% endfor %}];
+      const incomes = [{% for i in monthly_income %}{{ i.total|default:0 }}{% if not forloop.last %},{% endif %}{% endfor %}];
+
+      // Bar Chart - Income vs Expense
+      const ctxBar = document.getElementById('comparisonChart').getContext('2d');
+      if (months.length > 0) {
+          new Chart(ctxBar, {
+              type: 'bar',
+              data: {
+                  labels: months,
+                  datasets: [
+                      {
+                          label: 'Expenses',
+                          data: expenses,
+                          backgroundColor: 'rgba(255, 99, 132, 0.8)',
+                          borderColor: 'rgba(255, 99, 132, 1)',
+                          borderWidth: 2
+                      },
+                      {
+                          label: 'Income',
+                          data: incomes,
+                          backgroundColor: 'rgba(54, 162, 235, 0.8)',
+                          borderColor: 'rgba(54, 162, 235, 1)',
+                          borderWidth: 2
+                      }
+                  ]
+              },
+              options: {
+                  responsive: true,
+                  maintainAspectRatio: false,
+                  plugins: {
+                      legend: { position: 'top' },
+                      tooltip: { mode: 'index', intersect: false }
+                  },
+                  scales: {
+                      y: { beginAtZero: true }
+                  },
+                  animation: { duration: 1500 }
+              }
+          });
+      } else {
+          document.getElementById('comparisonChart').parentElement.innerHTML = '<p class="no-data">No monthly data available yet. Add expenses/income to see trends!</p>';
+      }
+
+      // Pie Chart - Budget Breakdown
+      const totalsExpense = {{ total|default:0 }};
+      const totalsIncome = {{ total_income|default:0 }};
+      const totalsBudget = {{ total_budget|default:0 }};
+      const ctxPie = document.getElementById('pieChart').getContext('2d');
+      new Chart(ctxPie, {
+          type: 'doughnut',
+          data: {
+              labels: ['Expenses', 'Income', 'Budget'],
+              datasets: [{
+                  data: [totalsExpense, totalsIncome, totalsBudget],
+                  backgroundColor: [
+                      'rgba(255, 99, 132, 0.8)',
+                      'rgba(54, 162, 235, 0.8)',
+                      'rgba(255, 205, 86, 0.8)'
+                  ],
+                  borderWidth: 2,
+                  borderColor: '#fff'
+              }]
+          },
+          options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                  legend: { position: 'bottom' }
+              },
+              animation: { animateRotate: true, duration: 2000 }
+          }
+      });
+    </script>
+  </body>
+</html>
